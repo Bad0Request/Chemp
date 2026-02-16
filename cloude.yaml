@@ -1,0 +1,22 @@
+#cloud-config
+
+ssh_pwauth: true
+
+users:
+  - name: altlinux
+    groups: wheel
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    shell: /bin/bash
+    lock_passwd: false
+    ssh_authorized_keys:
+      - ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCK36xCxDIHTrKze35bV8l927bHEAU69GQUh6+My2YtbFJyONRVxhvSN+Q6G6XU1Y07Q24ROsWFmIsexf7U5R2+ny3f8tN0rFt9GJyXAuUadBkInzCXc37LRKsYJLEBs9Q5PH7SEmjIpO552a2oQqsh+0bVxdjH4UPtw4qE0JsgkHZbdhtZeKmz4SmH0OTSzN+TOPfdkURwUPxt8uMnsvxGjv3+EE61+DBtBNBJGAJealom44kVZ9JRNC9qf3ihBnAA6fQZNAkuRFwKh/jy63rc3H0inKus9xkcPwF5R50XGsn52p3rFvcdCXbXso4yaOGudaH1+jt7Tx8Q3flOH7cN
+
+chpasswd:
+  expire: false
+  users:
+    - name: altlinux
+      password: P@ssw0rd
+      type: text
+    - name: root
+      password: toor
+      type: text
